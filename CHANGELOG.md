@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0 - 2026-12-XX
+
+- Issues card: with the [Homeray integration](https://github.com/DarkBeccio/homeray-integration) 1.1 or newer, a **Snooze** button (bell) on devices, silent devices, standby devices and batteries: 1 hour, 1 day, 1 week or until it is fine again. Snoozed devices leave the lists and go to a folded "Snoozed" list, where they can be woken earlier. Administrators only.
+- Both cards have a visual editor in the dashboard (Home Assistant 2024.12 or newer); YAML keeps working as before.
+
 ## 1.2.1 - 2026-11-09
 
 - Issues card: the Homeray integration now answers only administrators. For other users the card works as it does without the integration and stops asking for it.

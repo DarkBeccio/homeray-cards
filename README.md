@@ -36,10 +36,12 @@ If Homeray does not show up in the search, add it as a custom repository: HACS �
 ### Manual
 
 1. Download [`homeray-cards.js`](https://github.com/DarkBeccio/homeray-cards/raw/main/homeray-cards.js) and copy it to `/config/www/`.
-2. Settings → Dashboards → three dots → **Resources** → **Add resource**: URL `/local/homeray-cards.js?v=1.2.1`, type **JavaScript module**.
-3. Reload the page (Ctrl+Shift+R). The browser console shows `HOMERAY 1.2.1`.
+2. Settings → Dashboards → three dots → **Resources** → **Add resource**: URL `/local/homeray-cards.js?v=1.3.0`, type **JavaScript module**.
+3. Reload the page (Ctrl+Shift+R). The browser console shows `HOMERAY 1.3.0`.
 
 ## Issues card
+
+Add it from the dashboard editor (**Add card** → search **Homeray**): both cards have a visual editor. Or in YAML:
 
 ```yaml
 type: custom:homeray-issues-card
@@ -66,7 +68,9 @@ A device counts as "not responding" when at least one of its entities is unavail
 Install the free [Homeray integration](https://github.com/DarkBeccio/homeray-integration) (Marketplace → Add from link, or HACS custom repository) and the card finds it by itself, with no new options:
 
 - a **Silent devices** panel: devices that still look available but have sent nothing for hours. This is how battery devices usually die, stuck on their last value and never marked unavailable;
-- a better battery list: low/medium/high sensors too, and battery sensors that stopped reporting; phones and home storage batteries are left out.
+- a better battery list: low/medium/high sensors too, and battery sensors that stopped reporting; phones and home storage batteries are left out;
+- a **Snooze** button (bell) on every row: quiet a device for 1 hour, 1 day, 1 week or until it is fine again. It leaves the lists, the integration's sensors and the notifications, and comes back by itself. Snoozed devices are in a folded list where you can wake them earlier;
+- with the integration's blueprints, phone notifications when a problem starts or ends and a weekly report.
 
 Without the integration the card works as before. The integration answers only administrators: other users see the card as it is without it.
 
@@ -77,7 +81,9 @@ Without the integration the card works as before. The integration answers only a
 | Stopped integrations and pending updates on the same page | | ✓ | ✓ |
 | TVs in standby kept apart, short drops ignored | | ✓ | ✓ |
 | Stop monitoring a device from the card | | ✓ | ✓ |
-| Devices that died without becoming unavailable | | | ✓ |
+| Devices that died without becoming unavailable, with a threshold learned per device | | | ✓ |
+| Snooze a device for a while or until it is fine again | | | ✓ |
+| Phone notifications and weekly report | | | ✓ |
 | Low/medium/high battery sensors, no phones or home storage | | | ✓ |
 
 ## Gauge card
@@ -112,7 +118,7 @@ Want to see your whole home network, floor by floor? **Homeray Pro** adds the ho
 
 ![Homeray Pro home map](images/homeray-pro-map.png)
 
-Homeray Pro speaks English and Italian, and also includes a reliability card (availability, drops and longest outage of each device over the last days), a Reload button for stopped integrations, a dark theme, a ready-made system dashboard, a demo mode with fake data and a full guide. → **[homeray.app](https://homeray.app)**
+Homeray Pro speaks English and Italian, and also includes a problem history card (a timeline of the last days and a weekly summary), a radio layer on the map (Zigbee mesh and Thread/Matter devices), a reliability card (availability, drops and longest outage of each device over the last days), a Reload button for stopped integrations, a dark theme, a ready-made system dashboard, a demo mode with fake data and a full guide. → **[homeray.app](https://homeray.app)**
 
 ## Support the project
 

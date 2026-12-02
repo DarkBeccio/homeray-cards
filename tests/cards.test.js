@@ -107,6 +107,33 @@ const res=await p.evaluate(async()=>{
  let asked2=0;c=card({});c.hass=hass({callWS:async m=>{if(m.type==='homeray/status'){asked2++;const e=new Error('Unauthorized');e.code='unauthorized';throw e}return[]}});await wait(30);await c._tick();
  ok('non-admin user: no silent panel, asked once',!/Silent devices/.test(txt(c))&&asked2===1);
  c=card({});c.hass=hass({language:'it',callWS:hrWs,devices:{dz:{name:'Porta'}}});await wait(30);ok('integration: Italian texts',/Dispositivi muti/.test(txt(c))&&/muto da 30 ore/.test(txt(c)));
+ // 1.3.0: snooze (Homeray integration 1.1+) and visual editor
+ const T2=Date.now();let snzState=[];const wsCalls=[];
+ const hr2=()=>({silent:{ready:true,ready_in_hours:0,hours:24,devices:[]},batteries:[{entity_id:'sensor.lock',device_id:'lk',name:'Lock battery',kind:'level',level:9}],snoozed:snzState});
+ const ws2=async m=>{wsCalls.push(m);if(m.type==='homeray/status')return hr2();if(m.type==='homeray/snooze'){snzState=[{device_id:m.device_id,name:'x',until:m.hours?new Date(T2+m.hours*3600e3).toISOString():null}];return{snoozed:snzState}}if(m.type==='homeray/unsnooze'){snzState=[];return{snoozed:[]}}return[]};
+ const s4={'light.p':{state:'unavailable',last_changed:new Date(T2-3600e3).toISOString(),attributes:{}}},e4={'light.p':{device_id:'pc'},'sensor.lock':{device_id:'lk'}},d4={pc:{name:'Porch'},lk:{name:'Lock'}};
+ c=card({summary:true});c.hass=hass({states:s4,entities:e4,devices:d4,callWS:ws2,user:{is_admin:true}});await wait(40);
+ ok('snooze button on devices and batteries',!!c.shadowRoot.querySelector('.act[data-act="snz"][data-panel="dev"]')&&!!c.shadowRoot.querySelector('.act[data-act="snz"][data-panel="bat"]'));
+ c.shadowRoot.querySelector('.act[data-act="snz"][data-panel="dev"]').click();
+ ok('snooze offers four durations',c.shadowRoot.querySelectorAll('.ask .yes').length===4&&/1 week/.test(txt(c))&&/Until fixed/.test(txt(c)));
+ c.shadowRoot.querySelector('.ask .yes[data-h="24"]').click();await wait(40);
+ const sc=wsCalls.find(m=>m.type==='homeray/snooze');ok('snooze sends device and hours',sc&&sc.device_id==='pc'&&sc.hours===24);
+ dd=c._data();ok('snoozed device leaves the red list',!dd.dev.some(x=>x.name==='Porch')&&dd.snz.length===1&&/1 snoozed/.test(txt(c)));
+ c.shadowRoot.querySelector('[data-more="fsnz"]').click();ok('snoozed panel says until when',/Snoozed \(1\)/.test(txt(c))&&/until /.test(txt(c)));
+ c.shadowRoot.querySelector('.act[data-act="uns"]').click();c.shadowRoot.querySelector('.ask .yes').click();await wait(40);
+ ok('stop snoozing brings it back',wsCalls.some(m=>m.type==='homeray/unsnooze'&&m.device_id==='pc')&&c._data().dev.some(x=>x.name==='Porch'));
+ c.shadowRoot.querySelector('.act[data-act="snz"][data-panel="bat"]').click();c.shadowRoot.querySelector('.ask .yes[data-h="0"]').click();await wait(40);
+ const sc2=wsCalls.filter(m=>m.type==='homeray/snooze').pop();ok('until fixed sends no hours, battery uses its device',sc2.device_id==='lk'&&!('hours' in sc2));
+ ok('snoozed battery leaves the list',c._data().bat.length===0);
+ c=card({});c.hass=hass({states:s4,entities:e4,devices:d4,callWS:async m=>m.type==='homeray/status'?{silent:{ready:true,ready_in_hours:0,hours:24,devices:[]},batteries:[]}:[],user:{is_admin:true}});await wait(40);
+ ok('old integration (no snoozed list): no snooze button',!c.shadowRoot.querySelector('.act[data-act="snz"]')&&!!c.shadowRoot.querySelector('.act[data-act="ign"]'));
+ c=card({});c.hass=hass({states:s4,entities:e4,devices:d4,callWS:ws2,user:{is_admin:false}});await wait(40);ok('non-admin: no snooze button',!c.shadowRoot.querySelector('.act[data-act="snz"]'));
+ c=card({});c.hass=hass({language:'it',states:s4,entities:e4,devices:d4,callWS:ws2,user:{is_admin:true}});await wait(40);c.shadowRoot.querySelector('.act[data-act="snz"]').click();ok('Italian snooze texts',/Silenziare per quanto/.test(txt(c))&&/Finché non torna a posto/.test(txt(c)));
+ const IC=customElements.get('homeray-issues-card'),GC=customElements.get('homeray-gauge-card');
+ const f1=IC.getConfigForm(),f2=GC.getConfigForm();
+ ok('editor forms exist',Array.isArray(f1.schema)&&f2.schema.some(x=>x.name==='entity'&&x.required));
+ ok('editor labels',f1.computeLabel({name:'grace'})==='Minutes before a dropped device is listed');
+ ok('stub configs work',(()=>{try{document.createElement('homeray-issues-card').setConfig(IC.getStubConfig());document.createElement('homeray-gauge-card').setConfig(GC.getStubConfig(hass({states:{'sensor.b':{state:'40',attributes:{unit_of_measurement:'%'}}}})));return GC.getStubConfig(hass({states:{'sensor.b':{state:'40',attributes:{unit_of_measurement:'%'}}}})).entity==='sensor.b'}catch(e){return false}})());
  return R});
 let fail=0;for(const [n,o] of res){console.log((o?'ok   ':'FAIL ')+n);if(!o)fail++}
 if(errs.length){console.log('page errors:',errs);fail++}

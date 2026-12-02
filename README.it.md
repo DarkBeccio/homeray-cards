@@ -34,10 +34,12 @@ Se Homeray non compare nella ricerca, aggiungilo come repository personalizzato:
 ### A mano
 
 1. Scarica [`homeray-cards.js`](https://github.com/DarkBeccio/homeray-cards/raw/main/homeray-cards.js) e copialo in `/config/www/`.
-2. Impostazioni → Dashboard → tre puntini → **Risorse** → **Aggiungi risorsa**: URL `/local/homeray-cards.js?v=1.2.1`, tipo **Modulo JavaScript**.
-3. Ricarica la pagina (Ctrl+Maiusc+R). Nella console del browser compare `HOMERAY 1.2.1`.
+2. Impostazioni → Dashboard → tre puntini → **Risorse** → **Aggiungi risorsa**: URL `/local/homeray-cards.js?v=1.3.0`, tipo **Modulo JavaScript**.
+3. Ricarica la pagina (Ctrl+Maiusc+R). Nella console del browser compare `HOMERAY 1.3.0`.
 
 ## Quadro dei problemi
+
+Aggiungilo dall'editor della dashboard (**Aggiungi scheda** → cerca **Homeray**): entrambe le card hanno un editor visuale. Oppure in YAML:
 
 ```yaml
 type: custom:homeray-issues-card
@@ -64,7 +66,9 @@ Un dispositivo risulta "non risponde" quando almeno una sua entità è non dispo
 Installa l'[integrazione Homeray](https://github.com/DarkBeccio/homeray-integration), gratuita (Marketplace → Aggiungi dal collegamento, oppure repository personalizzato di HACS), e la card la trova da sola, senza nuove opzioni:
 
 - un riquadro **Dispositivi muti**: i dispositivi che risultano disponibili ma non mandano nulla da ore. È così che di solito muoiono i dispositivi a batteria, fermi sull'ultimo valore e mai segnati come non disponibili;
-- un elenco delle batterie più completo: anche i sensori basso/medio/alto e i sensori di batteria che hanno smesso di rispondere; telefoni e batterie di accumulo sono esclusi.
+- un elenco delle batterie più completo: anche i sensori basso/medio/alto e i sensori di batteria che hanno smesso di rispondere; telefoni e batterie di accumulo sono esclusi;
+- un pulsante **Silenzia** (campanella) su ogni riga: zittisci un dispositivo per 1 ora, 1 giorno, 1 settimana o finché non torna a posto. Esce dagli elenchi, dai sensori dell'integrazione e dalle notifiche, e torna da solo. I silenziati sono in un elenco richiudibile da cui puoi riattivarli prima;
+- con i blueprint dell'integrazione, notifiche sul telefono quando un problema inizia o finisce e un resoconto settimanale.
 
 Senza l'integrazione la card funziona come prima. L'integrazione risponde solo agli amministratori: gli altri utenti vedono la card come senza integrazione.
 
@@ -75,7 +79,9 @@ Senza l'integrazione la card funziona come prima. L'integrazione risponde solo a
 | Integrazioni ferme e aggiornamenti nella stessa pagina | | ✓ | ✓ |
 | TV in standby a parte, cadute brevi ignorate | | ✓ | ✓ |
 | Smettere di monitorare un dispositivo dalla card | | ✓ | ✓ |
-| Dispositivi morti senza diventare non disponibili | | | ✓ |
+| Dispositivi morti senza diventare non disponibili, con una soglia imparata per ogni dispositivo | | | ✓ |
+| Silenziare un dispositivo per un po' o finché non torna a posto | | | ✓ |
+| Notifiche sul telefono e resoconto settimanale | | | ✓ |
 | Batterie basso/medio/alto, senza telefoni e accumuli | | | ✓ |
 
 ## Indicatore ad anello
@@ -110,7 +116,7 @@ Vuoi vedere tutta la rete di casa, piano per piano? **Homeray Pro** aggiunge la 
 
 ![Mappa della casa di Homeray Pro](images/homeray-pro-map-it.png)
 
-Homeray Pro è in italiano e in inglese e comprende anche una card di affidabilità (disponibilità, cadute e caduta più lunga di ogni apparato negli ultimi giorni), il pulsante Ricarica per le integrazioni ferme, un tema scuro, una dashboard di sistema pronta, la modalità demo con dati finti e la guida completa. → **[homeray.app](https://homeray.app)**
+Homeray Pro è in italiano e in inglese e comprende anche una card della cronologia dei problemi (linea del tempo degli ultimi giorni e riepilogo della settimana), un livello radio sulla mappa (rete Zigbee e dispositivi Thread/Matter), una card di affidabilità (disponibilità, cadute e caduta più lunga di ogni apparato negli ultimi giorni), il pulsante Ricarica per le integrazioni ferme, un tema scuro, una dashboard di sistema pronta, la modalità demo con dati finti e la guida completa. → **[homeray.app](https://homeray.app)**
 
 ## Sostieni il progetto
 
